@@ -1,0 +1,34 @@
+# ä¸ªäººæ•°æ®ä¸ä¸´æ—¶äº§ç‰©ï¼ˆä¸è¿›å…¥ä»“åº“ï¼‰
+personal-data.js
+import-web.json
+backup-before-import.json
+plan-state-backup-*.json
+*.bak
+
+# æˆªå›¾ / é¢„è§ˆå›¾
+*.png
+*.jpg
+*.jpeg
+images/
+
+# ä¸´æ—¶è„šæœ¬ä¸æ¢é’ˆ
+probe-*.js
+verify-*.mjs
+check-*.mjs
+patch-*.cjs
+fix-*.cjs
+run-*.mjs
+settle-state.mjs
+restore-view.js
+back-to-todo.js
+reset-pill.mjs
+cleanup-plans.mjs
+shot*.mjs
+align-check.png
+
+# æ‰“åŒ…äº§ç‰©ä¸ä¾èµ–
+dist/
+node_modules/
+
+# ä¯ÀÀÆ÷µ÷ÊÔÓÃµÄÁÙÊ± profile£¨º¬ cookie/»º´æ£¬¾ø²»Èë¿â£©
+prof-h/

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>周页 · 跨天任务显示方案预览</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 28px 40px;background:linear-gradient(180deg,#eeecef,#e8e7ec);color:#101014;
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  h1{font-size:17px;font-weight:600;margin:0 0 6px}
+  .sub{font-size:11.5px;color:#7d7d88;margin:0 0 22px;line-height:1.7}
+  .opt{background:#fdfbf4;border-radius:16px;padding:16px 18px 20px;margin-bottom:20px;
+    box-shadow:0 22px 40px -34px rgba(20,20,30,.9), inset 0 0 0 1px rgba(16,16,20,.05)}
+  .opt h2{font-size:13px;margin:0 0 3px;font-weight:600}
+  .opt .desc{font-size:10.5px;color:#83838d;margin:0 0 12px;line-height:1.6}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .day{background:#fff;border-radius:10px;padding:8px 7px 9px;min-height:150px;box-shadow:inset 0 0 0 1px rgba(16,16,20,.05)}
+  .dh{display:flex;align-items:baseline;gap:4px;margin-bottom:7px}
+  .dh b{font-size:11.5px}
+  .dh span{font-size:8.5px;color:#a0a0aa}
+  .n{background:#f4f1ea;border-radius:7px;padding:5px 6px;font-size:9px;line-height:1.35;color:#3a3a42;margin-bottom:5px}
+  .n i{display:block;font-style:normal;font-size:7.5px;color:#a0a0aa;margin-top:2px}
+  .n.ghost{background:transparent;border:1px dashed rgba(16,16,20,.16);color:#a8a29a}
+  .n.cont{background:#f0eeea;color:#8a857c}
+  .pill{display:inline-block;font-size:8px;padding:2px 6px;border-radius:999px;background:rgba(16,16,20,.06);color:#6b675c}
+  .bar{height:16px;border-radius:5px;background:linear-gradient(90deg,#dfe7f2,#eef1f6);
+    border:1px solid rgba(90,140,200,.25);font-size:8px;color:#5c7794;display:flex;align-items:center;padding:0 5px;margin-bottom:5px}
+  .rowline{display:flex;gap:8px;align-items:flex-start}
+  .badge{font-size:8.5px;color:#8a8a94;background:rgba(16,16,20,.05);border-radius:999px;padding:2px 7px}
+  .side{background:#faf8f2;border-radius:10px;padding:8px;margin-top:8px;box-shadow:inset 0 0 0 1px rgba(16,16,20,.05)}
+  .side b{font-size:9px;color:#7a7466;letter-spacing:.06em}
+  .side .n{margin-top:6px;margin-bottom:0}
+  .rec{background:#101014;color:#fff;border-radius:999px;font-size:9px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<h1>周页（工牌）· 跨天任务怎么显示</h1>
+<p class="sub">现状问题：一条 11/20–11/30 的任务会在周内**每一格重复出现**，看起来像同一件事被复制了 7 次。<br>下面三种改法，都是「一条任务只出现一次」，区别在“怎么让人知道它还在进行”。</p>
+
+<div class="opt">
+  <h2>A · 只在开始那天出现 <span class="rec">最省事</span></h2>
+  <p class="desc">跨天任务只落在**开始日期**的格子里，其它天不再显示。周页就是“每天新开了什么”。</p>
+  <div class="week">
+    <div class="day"><div class="dh"><b>23</b><span>日</span></div>
+      <div class="n">12<i>短期任务</i></div></div>
+    <div class="day"><div class="dh"><b>24</b><span>一</span></div>
+      <div class="n">ai蛋糕x螺丝钉<i>短期任务</i></div></div>
+    <div class="day"><div class="dh"><b>25</b><span>二</span></div>
+      <div class="n">个人作品集网站<i>11/20 起 · 到 11/30</i></div></div>
+    <div class="day"><div class="dh"><b>26</b><span>三</span></div>
+      <div class="n">sos社服<i>短期任务</i></div></div>
+    <div class="day"><div class="dh"><b>27</b><span>四</span></div></div>
+    <div class="day"><div class="dh"><b>28</b><span>五</span></div></div>
+    <div class="day"><div class="dh"><b>29</b><span>六</span></div></div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>B · 开始日出现，后续天用一条“延续条” <span class="rec">推荐</span></h2>
+  <p class="desc">跨天任务在开始日显示完整卡片；之后的每一天只显示一条**细延续条**（灰底、不能勾选），一眼看出“这件事还在进行”，但不会误以为是新任务。</p>
+  <div class="week">
+    <div class="day"><div class="dh"><b>23</b><span>日</span></div><div class="n">12<i>短期任务</i></div></div>
+    <div class="day"><div class="dh"><b>24</b><span>一</span></div><div class="n">ai蛋糕x螺丝钉<i>短期任务</i></div></div>
+    <div class="day"><div class="dh"><b>25</b><span>二</span></div>
+      <div class="n">个人作品集网站<i>11/20 起 · 到 11/30</i></div>
+      <div class="bar">延续中 · 作品集网站</div>
+    </div>
+    <div class="day"><div class="dh"><b>26</b><span>三</span></div>
+      <div class="n">sos社服<i>短期任务</i></div>
+      <div class="bar">延续中 · 作品集网站</div>
+    </div>
+    <div class="day"><div class="dh"><b>27</b><span>四</span></div><div class="bar">延续中 · 作品集网站</div></div>
+    <div class="day"><div class="dh"><b>28</b><span>五</span></div><div class="bar">延续中 · 作品集网站</div></div>
+    <div class="day"><div class="dh"><b>29</b><span>六</span></div><div class="bar">延续中 · 作品集网站</div></div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>C · 顶部一条横向“进行中”带 + 格子里不再重复</h2>
+  <p class="desc">跨天任务全部抽到周页顶部的一条时间带里，按天画出它跨越的区间（像甘特图）；七个格子里只剩当天真正要做的事，最干净。</p>
+  <div class="week" style="grid-template-columns:repeat(7,1fr)">
+    <div style="grid-column:1/4"><div class="bar" style="width:100%">个人作品集网站　11/23 → 11/29</div></div>
+    <div style="grid-column:4/6"><div class="bar" style="width:100%">ai蛋糕x螺丝钉　11/26 → 11/27</div></div>
+  </div>
+  <div class="week" style="margin-top:8px">
+    <div class="day"><div class="dh"><b>23</b><span>日</span></div><div class="n">12<i>短期任务</i></div></div>
+    <div class="day"><div class="dh"><b>24</b><span>一</span></div></div>
+    <div class="day"><div class="dh"><b>25</b><span>二</span></div></div>
+    <div class="day"><div class="dh"><b>26</b><span>三</span></div><div class="n">sos社服<i>短期任务</i></div></div>
+    <div class="day"><div class="dh"><b>27</b><span>四</span></div></div>
+    <div class="day"><div class="dh"><b>28</b><span>五</span></div></div>
+    <div class="day"><div class="dh"><b>29</b><span>六</span></div></div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>D · 保持每格都出现，但只显示“延续”样式（不改数据）</h2>
+  <p class="desc">如果上面几种都嫌改动大，最小改动是：同一任务在**非起始日**渲染成淡灰细条、不能勾选、不参与完成率统计。</p>
+  <div class="week">
+    <div class="day"><div class="dh"><b>25</b><span>二</span></div><div class="n">个人作品集网站<i>11/20 起</i></div></div>
+    <div class="day"><div class="dh"><b>26</b><span>三</span></div><div class="n cont">作品集网站<i>延续</i></div></div>
+    <div class="day"><div class="dh"><b>27</b><span>四</span></div><div class="n cont">作品集网站<i>延续</i></div></div>
+    <div class="day"><div class="dh"><b>28</b><span>五</span></div><div class="n cont">作品集网站<i>延续</i></div></div>
+  </div>
+</div>
+</body>
+</html>

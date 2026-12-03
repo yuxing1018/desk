@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --ink:#101014; --mute:#8a8a94; --line:rgba(16,16,20,.08); }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; padding:34px 40px 40px;
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background: radial-gradient(90% 60% at 50% -10%, #fcfcfe, rgba(252,252,254,0) 62%), linear-gradient(180deg,#eeecef,#e8e7ec);
+    color:var(--ink); min-height:100vh;
+  }
+  .paper { background:#fdfbf4; border-radius:10px 24px 24px 10px; padding:30px 34px 34px 44px;
+    box-shadow:0 40px 70px -60px rgba(20,20,30,.9), inset 0 0 0 1px rgba(0,0,0,.04); }
+  .kicker { font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--mute); }
+  h1 { font-family:"Iowan Old Style","Songti SC",serif; font-weight:400; font-size:34px; margin:8px 0 16px; }
+  .tools { display:flex; align-items:center; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .pill { border:0; border-radius:999px; padding:6px 13px; font-size:11px;
+    background:rgba(255,255,255,.75); color:#3a3a42; box-shadow:inset 0 0 0 1px rgba(16,16,20,.06); }
+  .pill.on { background:var(--ink); color:#fff; }
+  .sep { width:1px; height:16px; background:var(--line); margin:0 4px; }
+  .count { margin-left:auto; font-size:11px; color:var(--mute); }
+
+  /* 方案 B：顶部横向计划带 */
+  .plan-strip { display:flex; align-items:center; gap:12px; margin:0 0 24px; padding:14px 16px;
+    border-radius:14px; background:rgba(236,227,213,.42); box-shadow:inset 0 0 0 1px rgba(16,16,20,.05); }
+  .ps-label { font-size:9px; letter-spacing:.22em; color:#8d7a5c; writing-mode:vertical-rl; text-orientation:mixed; padding:2px 0; }
+  .ps-list { display:flex; gap:12px; overflow:hidden; flex:1; }
+  .plan-card { flex:1; min-width:0; border-radius:12px; padding:12px 14px; background:#fff;
+    box-shadow:0 14px 26px -22px rgba(20,20,30,.8), inset 0 0 0 1px rgba(16,16,20,.05); }
+  .pc-top { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .pc-name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pc-span { font-size:9.5px; color:var(--mute); flex:none; font-variant-numeric:tabular-nums; }
+  .pc-bar { height:4px; border-radius:3px; background:rgba(16,16,20,.08); margin:9px 0 7px; overflow:hidden; }
+  .pc-bar i { display:block; height:100%; border-radius:3px; background:linear-gradient(90deg,#cbb98f,#a8935f); }
+  .pc-meta { font-size:10px; color:var(--mute); display:flex; justify-content:space-between; }
+
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .card { aspect-ratio:1/1; background:#fbfaf7; border-radius:16px; padding:15px 16px 13px;
+    box-shadow:0 18px 30px -26px rgba(20,20,30,.8), inset 0 0 0 1px rgba(16,16,20,.045);
+    display:flex; flex-direction:column; }
+  .card.mint { background:#dee7db; }
+  .card.blush { background:#f0e1de; }
+  .c-head { display:flex; align-items:baseline; gap:8px; padding-bottom:8px; border-bottom:1px solid rgba(16,16,20,.06); }
+  .c-date { font-size:11px; color:#6b6b74; font-variant-numeric:tabular-nums; }
+  .c-title { font-size:12.5px; font-weight:600; }
+  .c-sub { margin-left:auto; font-size:9px; color:var(--mute); }
+  .c-list { margin:8px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; }
+  .c-list li { display:flex; gap:7px; font-size:11.5px; line-height:1.45; color:#2b2b32; }
+  .dot { width:12px; height:12px; border-radius:50%; border:1px solid rgba(16,16,20,.28); flex:none; margin-top:2px; }
+  .dot.on { background:#101014; border-color:#101014; box-shadow:inset 0 0 0 2.5px #fbfaf7; }
+  .done { color:#8d887c; text-decoration:line-through; text-decoration-thickness:1px; }
+</style>
+</head>
+<body>
+  <div class="paper">
+    <div class="kicker">all notes · 按日期</div>
+    <h1>所有便笺</h1>
+    <div class="tools">
+      <button class="pill on">全部</button>
+      <button class="pill">todolist</button>
+      <button class="pill">计划</button>
+      <button class="pill">自由</button>
+      <span class="sep"></span>
+      <button class="pill on">按日期</button>
+      <button class="pill">按名字</button>
+      <span class="count">50 条</span>
+    </div>
+
+    <!-- 方案 B：横向计划带 -->
+    <div class="plan-strip">
+      <span class="ps-label">长期计划 3</span>
+      <div class="ps-list">
+        <div class="plan-card">
+          <div class="pc-top"><span class="pc-name">秋招投递</span><span class="pc-span">11/01 – 11/30</span></div>
+          <div class="pc-bar"><i style="width:42%"></i></div>
+          <div class="pc-meta"><span>小任务 5 / 12</span><span>42%</span></div>
+        </div>
+        <div class="plan-card">
+          <div class="pc-top"><span class="pc-name">Q4 内容质量提升</span><span class="pc-span">10/15 – 12/31</span></div>
+          <div class="pc-bar"><i style="width:68%"></i></div>
+          <div class="pc-meta"><span>小任务 9 / 13</span><span>68%</span></div>
+        </div>
+        <div class="plan-card">
+          <div class="pc-top"><span class="pc-name">热点走查自动化</span><span class="pc-span">11/05 – 11/20</span></div>
+          <div class="pc-bar"><i style="width:25%"></i></div>
+          <div class="pc-meta"><span>小任务 2 / 8</span><span>25%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="c-head"><span class="c-date">11 月 03 日</span><span class="c-title">走查收尾</span><span class="c-sub">周二 · 0/2</span></div>
+        <ul class="c-list">
+          <li><span class="dot"></span><span>暑期过期文案核对</span></li>
+          <li><span class="dot"></span><span>ugc挂靠25条</span></li>
+        </ul>
+      </div>
+      <div class="card blush">
+        <div class="c-head"><span class="c-date">11 月 01 日</span><span class="c-title">快捷键备忘</span><span class="c-sub">自由 · 1 条</span></div>
+        <ul class="c-list">
+          <li><span>windows快捷键：ctrl+tab 切换下一个窗口、ctrl+shift+tab 切换上一窗口、ctrl+shift+a 滚动截屏…</span></li>
+        </ul>
+      </div>
+      <div class="card mint">
+        <div class="c-head"><span class="c-date">10 月 30 日</span><span class="c-sub">周四 · 1/6</span></div>
+        <ul class="c-list">
+          <li><span class="dot on"></span><span class="done">热点urs</span></li>
+          <li><span class="dot"></span><span>测评x2</span></li>
+          <li><span class="dot"></span><span>巡检33条</span></li>
+          <li><span class="dot"></span><span>ai视频22条</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

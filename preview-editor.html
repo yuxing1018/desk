@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:22px 24px 26px;background:#e8e7ec;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#101014}
+  h2{font-size:12px;letter-spacing:.06em;color:#3a3a42;margin:0 0 10px}
+  .stage{position:relative;height:280px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f4f3f6,#eceae f);
+    box-shadow:inset 0 0 0 1px rgba(16,16,20,.05);margin-bottom:22px}
+  .wrap{position:relative;height:280px;border-radius:16px;overflow:hidden;background:#f2f1f4;margin-bottom:22px}
+  .dim{position:absolute;inset:0;background:rgba(20,20,30,.16)}
+  .blur{position:absolute;inset:0;background:rgba(20,20,30,.1);backdrop-filter:blur(6px)}
+  /* 背景列表 */
+  .list{position:absolute;left:18px;top:16px;right:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mini-card{background:#fbfaf7;border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 1px rgba(16,16,20,.05);font-size:10px;color:#3a3833}
+  .mini-card b{display:block;font-size:11px;margin-bottom:4px}
+  .mini-card span{color:#8a8a94;font-size:9px}
+  /* A 抽屉 */
+  .drawer{position:absolute;top:0;right:0;bottom:0;width:330px;background:#fff;box-shadow:-24px 0 40px -30px rgba(20,20,30,.6);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+  .d-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600}
+  .d-x{width:18px;height:18px;border-radius:50%;background:rgba(16,16,20,.06);display:grid;place-items:center;font-size:9px;color:#6b6b74}
+  .ta{flex:1;min-height:100px;border-radius:10px;background:#faf9f6;box-shadow:inset 0 0 0 1px rgba(16,16,20,.06);padding:10px 11px;font-size:11px;line-height:1.7;color:#2b2b32}
+  .more{font-size:10px;color:#8a8a94;display:flex;align-items:center;gap:6px}
+  .sw{display:flex;gap:6px}
+  .sw i{width:14px;height:14px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(16,16,20,.14)}
+  .d-foot{display:flex;justify-content:flex-end;gap:8px;font-size:10px}
+  .btn{padding:5px 12px;border-radius:999px;background:rgba(16,16,20,.06);color:#3a3a42}
+  .btn.p{background:#101014;color:#fff}
+  /* C 宽弹窗 */
+  .modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:430px;background:#fff;border-radius:16px;padding:16px 18px;
+    box-shadow:0 40px 70px -40px rgba(20,20,30,.8)}
+  .m-title{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;margin-bottom:10px}
+  .m-ta{height:96px;border-radius:10px;background:#faf9f6;box-shadow:inset 0 0 0 1px rgba(16,16,20,.06);padding:9px 10px;font-size:11px;line-height:1.7;color:#2b2b32}
+  .m-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  .m-f{border-bottom:1px solid rgba(16,16,20,.12);padding:4px 0;font-size:10px;color:#6b6b74}
+  .m-lbl{font-size:8.5px;color:#a0a0a8;display:block;margin-bottom:2px}
+  /* B 就地展开 */
+  .inline{position:absolute;left:18px;right:18px;top:16px;background:#fff;border-radius:14px;padding:14px 16px;
+    box-shadow:0 30px 50px -36px rgba(20,20,30,.8), inset 0 0 0 1px rgba(16,16,20,.05)}
+  .i-ta{height:88px;border-radius:10px;background:#faf9f6;box-shadow:inset 0 0 0 1px rgba(16,16,20,.06);padding:9px 10px;font-size:11px;line-height:1.7;color:#2b2b32;margin-top:8px}
+  .i-row{display:flex;gap:10px;margin-top:8px;font-size:10px;color:#6b6b74;align-items:center}
+  .tag{font-size:9px;padding:2px 8px;border-radius:999px;background:rgba(16,16,20,.06);color:#5c584f}
+</style>
+</head>
+<body>
+
+<h2>A · 右侧抽屉（列表不模糊，正文大、字段折叠）</h2>
+<div class="stage">
+  <div class="list">
+    <div class="mini-card"><b>11 月 12 日</b>windows快捷键：<br><span>1 条</span></div>
+    <div class="mini-card"><b>11 月 10 日</b>您好，我叫沈玉星，目前就读于…<br><span>1 条</span></div>
+    <div class="mini-card"><b>11 月 9 日</b>不相关case<br><span>1 条</span></div>
+  </div>
+  <div class="dim" style="left:0;right:330px"></div>
+  <div class="drawer">
+    <div class="d-title"><span>编辑便笺</span><span class="d-x">✕</span></div>
+    <div class="ta">您好，我叫沈玉星，目前就读于曼彻斯特大学电影理论专业，本科毕业于上海师范大学广播电视编导专业。<br><br>（这里可以写很多行，输入框会占满中间区域）</div>
+    <div class="more">更多字段（链接 / 事件 / 时间 / 日期 / 优先级 / 标签）⌄</div>
+    <div class="sw"><i style="background:#e5dfee"></i><i style="background:#f2ebd6"></i><i style="background:#dee7db"></i><i style="background:#dde3e9"></i><i style="background:#f0e1de"></i><i style="background:#ece3d5"></i><i style="background:#fbfaf7"></i></div>
+    <div class="d-foot"><span class="btn">取消</span><span class="btn p">保存</span></div>
+  </div>
+</div>
+
+<h2>B · 就地展开（卡片原位置撑开，不动弹窗）</h2>
+<div class="stage">
+  <div class="list" style="opacity:.5">
+    <div class="mini-card"><b>11 月 9 日</b>不相关case</div>
+    <div class="mini-card"><b>11 月 4 日</b>ugc视频审核25</div>
+    <div class="mini-card"><b>11 月 3 日</b>暑期过期文案核对</div>
+  </div>
+  <div class="inline">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600">
+      <span>11 月 12 日　·　正在编辑</span><span style="font-size:9px;color:#8a8a94">收起 ⌃</span>
+    </div>
+    <div class="i-ta">您好，我叫沈玉星，目前就读于曼彻斯特大学电影理论专业，本科毕业于上海师范大学广播电视编导专业。</div>
+    <div class="i-row"><span class="tag">短期任务</span><span>2026/11/10</span><span>优先：无</span><span style="margin-left:auto">删除　取消　<b style="color:#101014">保存</b></span></div>
+  </div>
+</div>
+
+<h2>C · 宽弹窗（背景不模糊、正文加高、字段两列 + 更多）</h2>
+<div class="wrap">
+  <div class="list" style="opacity:.6">
+    <div class="mini-card"><b>11 月 12 日</b>windows快捷键：</div>
+    <div class="mini-card"><b>11 月 10 日</b>您好，我叫沈玉星…</div>
+    <div class="mini-card"><b>11 月 9 日</b>不相关case</div>
+  </div>
+  <div class="dim"></div>
+  <div class="modal">
+    <div class="m-title"><span>编辑便笺</span><span class="d-x">✕</span></div>
+    <div class="m-ta">您好，我叫沈玉星，目前就读于曼彻斯特大学电影理论专业，本科毕业于上海师范大学广播电视编导专业。</div>
+    <div class="m-grid">
+      <div class="m-f"><span class="m-lbl">具体事件</span>AI 视频审核</div>
+      <div class="m-f"><span class="m-lbl">日期</span>2026/11/10</div>
+      <div class="m-f"><span class="m-lbl">优先级</span>无</div>
+    </div>
+    <div class="i-row" style="justify-content:space-between">
+      <span class="more">更多字段（链接 / 时间 / 标签）⌄</span>
+      <span><span class="btn">取消</span> <span class="btn p">保存</span></span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
